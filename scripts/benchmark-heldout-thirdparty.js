@@ -3,7 +3,7 @@
  * Held-out benchmark for third-party scanners — runs Semgrep or Bearer
  * against the same held-out corpus (test-fixtures/held-out/)
  * that scripts/benchmark-heldout.js scores XploitScan on, so the /benchmark
- * page's held-out section can show all three scanners side by side.
+ * page's held-out section can show the results for all three scanners.
  *
  *   node scripts/benchmark-heldout-thirdparty.js semgrep
  *   node scripts/benchmark-heldout-thirdparty.js bearer

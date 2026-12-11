@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Bearer head-to-head comparison — runs Bearer (https://github.com/Bearer/bearer)
+ * Bearer run on the same fixtures — runs Bearer (https://github.com/Bearer/bearer)
  * against the same labeled fixture corpus at test-fixtures/ that
- * our own benchmark + the Semgrep comparison use. Same methodology so the
+ * our own benchmark + the Semgrep run use. Same methodology so the
  * three columns on the /benchmark page (XploitScan, Semgrep, Bearer) are
  * apples-to-apples.
  *
@@ -30,7 +30,7 @@ const ROOT = path.resolve(__dirname, "..");
 const FIXTURES_DIR = path.join(ROOT, "test-fixtures");
 const RESULTS_PATH = path.join(ROOT, "benchmark-bearer.json");
 
-// Lines of slack for TP matching, matches the Semgrep comparison.
+// Lines of slack for TP matching, matches the Semgrep run.
 const LINE_SLACK = 10;
 
 /**
@@ -293,7 +293,7 @@ function fmtPct(x) {
 function printReport(summary, perFixtureResults) {
   const { totals, rules } = summary;
   console.log("");
-  console.log("Bearer Comparison — " + perFixtureResults.length + " fixtures");
+  console.log("Bearer run on the same fixtures (" + perFixtureResults.length + " fixtures)");
   console.log("==============================================================================");
   console.log("TP: " + totals.tp + "   FP: " + totals.fp + "   FN: " + totals.fn);
   console.log(

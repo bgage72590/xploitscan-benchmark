@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Semgrep head-to-head comparison — runs Semgrep community rules against the
+ * Semgrep run on the same fixtures — runs Semgrep community rules against the
  * same labeled fixture corpus at test-fixtures/ that our own
  * detection benchmark uses, then computes precision / recall / F1 on the
  * same ground-truth labels so the two scanners can be compared apples-to-apples.
@@ -243,7 +243,7 @@ function evaluateFixture(fixture, findings) {
 }
 
 function aggregate(perFixtureResults) {
-  // Aggregate by XploitScan VC-rule (so the comparison lines up with our
+  // Aggregate by XploitScan VC-rule (so the per-rule rows line up with our
   // own per-rule scorecard). Per-rule TP/FN come directly from vulnerable
   // fixtures. FPs are a single corpus-wide number because Semgrep's rule
   // IDs don't map 1:1 to ours.
@@ -297,7 +297,7 @@ function fmtPct(x) {
 function printReport(summary, perFixtureResults) {
   const { totals, rules } = summary;
   console.log("");
-  console.log("Semgrep Comparison — " + perFixtureResults.length + " fixtures");
+  console.log("Semgrep run on the same fixtures (" + perFixtureResults.length + " fixtures)");
   console.log("==============================================================================");
   console.log("TP: " + totals.tp + "   FP: " + totals.fp + "   FN: " + totals.fn);
   console.log(
