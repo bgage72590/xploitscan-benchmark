@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Bearer run on the same fixtures — runs Bearer (https://github.com/Bearer/bearer)
+ * Runs Bearer on the same fixtures. Not a like-for-like comparison; see the README caveats.
+ *
+ * Runs Bearer (https://github.com/Bearer/bearer)
  * against the same labeled fixture corpus at test-fixtures/ that
  * our own benchmark + the Semgrep run use. Same methodology so the
- * three columns on the /benchmark page (XploitScan, Semgrep, Bearer) are
- * apples-to-apples.
+ * three columns on the /benchmark page (XploitScan, Semgrep, Bearer) use it.
  *
  * Requires the `bearer` CLI on PATH. The matching CI workflow installs it
  * via Bearer's official install script. Locally: `brew install bearer/tap/bearer`.
@@ -297,7 +298,7 @@ function printReport(summary, perFixtureResults) {
   console.log("==============================================================================");
   console.log("TP: " + totals.tp + "   FP: " + totals.fp + "   FN: " + totals.fn);
   console.log(
-    "Micro P: " + fmtPct(totals.microPrecision) +
+    "Micro P vs. fixture labels (not the reviewed precision) (strict FP counting, not hand-reviewed): " + fmtPct(totals.microPrecision) +
     "   Micro R: " + fmtPct(totals.microRecall) +
     "   Micro F1: " + fmtPct(totals.microF1),
   );

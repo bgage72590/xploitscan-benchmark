@@ -17,9 +17,9 @@ This repo is updated by hand from the XploitScan monorepo; there is no automatic
 
 | Path | What it is |
 |---|---|
-| `test-fixtures/vulnerable/` | 357 labeled vulnerable fixtures (part of the 649-fixture main corpus: 357 vulnerable + 292 clean), each with an `expected.json` declaring which rules must fire, where |
-| `test-fixtures/clean/` | 292 labeled clean fixtures (part of the 649-fixture main corpus), with `mustNotFire` labels — the false-positive gate |
-| `test-fixtures/held-out/` | The honest set: real vulnerabilities excerpted from third-party projects (OWASP NodeGoat, Juice Shop, DVNA, …) that no XploitScan rule author wrote, with hint comments stripped. See [`NOTICE.md`](test-fixtures/held-out/NOTICE.md) for per-fixture attribution |
+| `test-fixtures/vulnerable/` | 357 labeled vulnerable fixtures (part of the 649-fixture main corpus (Nov 4, 2026 run): 357 vulnerable + 292 clean), each with an `expected.json` declaring which rules must fire, where |
+| `test-fixtures/clean/` | 292 labeled clean fixtures (part of the 649-fixture main corpus (Nov 4, 2026 run)), with `mustNotFire` labels — the false-positive gate |
+| `test-fixtures/held-out/` | The hand-reviewed set: real vulnerabilities excerpted from third-party projects (OWASP NodeGoat, Juice Shop, DVNA, …) that no XploitScan rule author wrote, with hint comments stripped. See [`NOTICE.md`](test-fixtures/held-out/NOTICE.md) for per-fixture attribution |
 | `scripts/benchmark.js` | Scores XploitScan on the main corpus → precision / recall / F1, overall and per rule |
 | `scripts/semgrep-benchmark.js` | Scores Semgrep on the main corpus (pinned community rulesets, listed in the script) |
 | `scripts/bearer-benchmark.js` | Scores Bearer on the main corpus (default SAST profile) |
@@ -88,7 +88,7 @@ How the published scores on [xploitscan.com/benchmark](https://xploitscan.com/be
 - **Main corpus** — self-authored, labeled fixtures. XploitScan's rules were
   developed against this corpus, so its scores here measure regression, not
   generalization, which is why the held-out set exists.
-- **Held-out corpus** — the honest number. Excerpts of real vulnerable code
+- **Held-out corpus** — the figure we quote. Excerpts of real vulnerable code
   from public third-party projects that no XploitScan rule author wrote, with
   hint comments stripped so no scanner can key on them. A fixture counts as
   detected if the scanner reports the labeled *vulnerability class* inside the
@@ -110,6 +110,5 @@ The full write-up: [xploitscan.com/docs/detection-methodology](https://xploitsca
 
 ## Filing issues
 
-Think a fixture is mislabeled, a runner is unfair to Semgrep/Bearer, or a
-score doesn't reproduce? Open an issue — benchmark disputes are treated as
+Think a fixture is mislabeled or a score doesn't reproduce? These runs are not a like-for-like comparison: the fixtures were written alongside XploitScan's rules, Semgrep and Bearer ran their free, no-account rule sets, and their false positives were counted more strictly. Don't read them as a ranking of the tools. Open an issue — benchmark disputes are treated as
 bugs.

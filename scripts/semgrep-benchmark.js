@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 /**
- * Semgrep run on the same fixtures — runs Semgrep community rules against the
+ * Runs Semgrep on the same fixtures. Not a like-for-like comparison; see the README caveats.
+ *
+ * Runs Semgrep community rules against the
  * same labeled fixture corpus at test-fixtures/ that our own
  * detection benchmark uses, then computes precision / recall / F1 on the
- * same ground-truth labels so the two scanners can be compared apples-to-apples.
+ * same ground-truth labels.
  *
  * Requires the `semgrep` CLI on PATH. The matching CI workflow installs it via
  * `pip install semgrep`. Run locally via `semgrep --version` first to confirm.
@@ -301,7 +303,7 @@ function printReport(summary, perFixtureResults) {
   console.log("==============================================================================");
   console.log("TP: " + totals.tp + "   FP: " + totals.fp + "   FN: " + totals.fn);
   console.log(
-    "Micro P: " + fmtPct(totals.microPrecision) +
+    "Micro P vs. fixture labels (not the reviewed precision) (strict FP counting, not hand-reviewed): " + fmtPct(totals.microPrecision) +
     "   Micro R: " + fmtPct(totals.microRecall) +
     "   Micro F1: " + fmtPct(totals.microF1),
   );
