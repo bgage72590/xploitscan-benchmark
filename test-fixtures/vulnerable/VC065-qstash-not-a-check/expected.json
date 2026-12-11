@@ -1,0 +1,42 @@
+{
+  "description": "verifyQstashSignature does not count when unused, after the write, swallowed, or given an empty secret.",
+  "expectedFindings": [
+    {
+      "rule": "VC065",
+      "file": "app/api/jobs/route.ts",
+      "lineRange": [
+        3,
+        6
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC065",
+      "file": "app/api/jobs/route.ts",
+      "lineRange": [
+        8,
+        14
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC065",
+      "file": "app/api/jobs/route.ts",
+      "lineRange": [
+        16,
+        26
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC065",
+      "file": "app/api/jobs/route.ts",
+      "lineRange": [
+        28,
+        34
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

@@ -1,0 +1,12 @@
+{
+  "description": "requireAdmin runs after supabase.from().insert(), so the insert is already unprotected.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "app/api/posts/route.ts",
+      "lineRange": [3, 6],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

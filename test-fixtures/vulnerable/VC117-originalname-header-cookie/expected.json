@@ -1,0 +1,33 @@
+{
+  "description": "A path built from the upload name, a request header, or a cookie is still caller-controlled.",
+  "expectedFindings": [
+    {
+      "rule": "VC117",
+      "file": "download.js",
+      "lineRange": [
+        5,
+        5
+      ],
+      "severityAtLeast": "critical"
+    },
+    {
+      "rule": "VC117",
+      "file": "download.js",
+      "lineRange": [
+        6,
+        6
+      ],
+      "severityAtLeast": "critical"
+    },
+    {
+      "rule": "VC117",
+      "file": "download.js",
+      "lineRange": [
+        7,
+        7
+      ],
+      "severityAtLeast": "critical"
+    }
+  ],
+  "mustNotFire": []
+}

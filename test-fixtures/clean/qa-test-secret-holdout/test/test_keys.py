@@ -1,0 +1,1 @@
+STRIPE = "sk_live_1234567890abcdefghij"

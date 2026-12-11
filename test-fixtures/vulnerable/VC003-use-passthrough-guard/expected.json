@@ -1,0 +1,15 @@
+{
+  "description": "router.use of a next()-only guard does not authenticate later routes.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        5,
+        8
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

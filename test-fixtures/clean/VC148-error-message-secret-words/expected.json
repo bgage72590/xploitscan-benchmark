@@ -1,0 +1,5 @@
+{
+  "description": "Generic authentication error messages name credentials and tokens but do not return their values",
+  "expectedFindings": [],
+  "mustNotFire": ["VC148"]
+}

@@ -12,10 +12,15 @@
  *   TP = a finding on a `vulnerable` fixture whose (rule, file, line) matches an
  *        entry in the fixture's `expectedFindings[]`.
  *   FN = an `expectedFindings[]` entry with no matching finding.
- *   FP = a finding for a rule listed in the fixture's `mustNotFire[]`.
- *   Other findings (on vulnerable fixtures, for rules that aren't expected and
- *   aren't forbidden) are ignored — they're "adjacent" findings that may or
- *   may not be noise depending on context.
+ *   FP = a forbidden-rule hit: a finding for a rule listed in `mustNotFire[]`.
+ *        The key stays `fp`. It is not the public precision.
+ *   cleanExtra = findings on a clean fixture whose rule is neither expected
+ *        nor forbidden. Totals below count them before the publish strip.
+ *        Public precision is the dated review constant, not microPrecision.
+ *   Under --strict (and --update-baseline, which is strict), each rule's
+ *   cleanExtra count must be within benchmark-clean-caps.json. A missing or
+ *   invalid cap file fails closed. A rule with no key has cap 0. Raise a cap
+ *   by editing that file in the same PR and saying why. No env override.
  *
  * Output: writes benchmark-results.json at repo root + prints a terminal table.
  * Exit code 0 on success, non-zero only on runner error (not on weak scores).
@@ -43,6 +48,24 @@ const {
 // a paid API key from the public benchmark repo (see lib/rule-sets.js). Both
 // sets are scored and published.
 const { loadPaidRules } = require("./lib/rule-sets.js");
+
+// Nov 3, 2026 hand review, updated Nov 4 for the rule fixes in #1044.
+// fp 99 is the 132 group-A false positives minus the 33 group-A rows that
+// fix removed. Not a new hand review. 339 clean extras = 99 group A + 240 group C.
+// cleanFixtures 292 = 286 at the review plus 6 safe fixtures added in #1044.
+// cleanFixturesNoFP 238 = 224 at the review, plus those 6 (each has zero
+// extras), plus 8 fixtures whose group-A hits were all in the 33 removed
+// rows and which now have no remaining group-A hit (7 with zero extras, and
+// VC221, whose only remaining extra is VC008, all group C in that review).
+// Public precision uses this constant. Recall and publishedF1 use it with live recall.
+const REVIEWED_PRECISION = {
+  tp: 626,
+  fp: 99,
+  cleanFixtures: 292,
+  cleanFixturesNoFP: 238,
+  asOf: "2026-11-04",
+  source: "nov3-hand-review-minus-33-group-a-removed-in-1044",
+};
 
 // The config analyzer still lives in packages/api and hasn't been ported to
 // shared-rules yet. Once it is, add it here. For now the benchmark exercises
@@ -163,9 +186,13 @@ function evaluateFixture(fixture, findings) {
 
   // FP: findings for any rule in mustNotFire.
   const forbidden = new Set(result.mustNotFire);
+  result.cleanExtra = [];
+  const expectedRules = new Set(result.expected.map((exp) => exp.rule));
   for (const f of findings) {
     if (forbidden.has(f.rule)) {
-      result.fp.push({ rule: f.rule, file: f.file, line: f.line });
+      result.fp.push({ rule: f.rule, file: f.file, line: f.line, severity: f.severity });
+    } else if (fixture.category === "clean" && !expectedRules.has(f.rule)) {
+      result.cleanExtra.push({ rule: f.rule, file: f.file, line: f.line, severity: f.severity });
     }
   }
 
@@ -178,6 +205,9 @@ function aggregate(perFixtureResults) {
     if (!perRule.has(id)) perRule.set(id, { tp: 0, fp: 0, fn: 0, knownGapFn: 0 });
     return perRule.get(id);
   };
+  let cleanExtra = 0;
+  let cleanFixtures = 0;
+  let cleanFixturesWithExtra = 0;
   for (const r of perFixtureResults) {
     for (const t of r.tp) ensure(t.rule).tp++;
     for (const f of r.fp) ensure(f.rule).fp++;
@@ -185,6 +215,12 @@ function aggregate(perFixtureResults) {
       const slot = ensure(f.rule);
       slot.fn++;
       if (f.knownGap) slot.knownGapFn++;
+    }
+    if (r.category === "clean") {
+      cleanFixtures += 1;
+      const extras = Array.isArray(r.cleanExtra) ? r.cleanExtra.length : 0;
+      cleanExtra += extras;
+      if (extras > 0) cleanFixturesWithExtra += 1;
     }
   }
 
@@ -234,11 +270,22 @@ function aggregate(perFixtureResults) {
   const ruleF1s = rules.map(r => r.f1).filter(f => f !== null);
   const macroF1 = ruleF1s.length > 0 ? ruleF1s.reduce((a, b) => a + b, 0) / ruleF1s.length : null;
 
+  const reviewedRatio = REVIEWED_PRECISION.tp / (REVIEWED_PRECISION.tp + REVIEWED_PRECISION.fp);
+  const publishedF1 =
+    microRecall !== null && reviewedRatio + microRecall > 0
+      ? (2 * reviewedRatio * microRecall) / (reviewedRatio + microRecall)
+      : null;
+
   return {
     totals: {
       tp: totalTP,
       fp: totalFP,
       fn: totalFN,
+      cleanExtra,
+      cleanFixtures,
+      cleanFixturesWithExtra,
+      reviewedPrecision: REVIEWED_PRECISION,
+      publishedF1,
       microPrecision,
       microRecall,
       microF1,
@@ -253,12 +300,40 @@ function formatPct(x) {
   return (x * 100).toFixed(1) + "%";
 }
 
+// The reviewed-precision constant is a frozen hand review. Recall stays live,
+// so a later corpus change would publish a mixed-period F1. Warn, and do not
+// fail CI: a failing gate here is the #869 class of bug.
+function warnReviewedPrecisionDrift(totals) {
+  if (!totals) return;
+  const drifts = [];
+  if (totals.tp !== REVIEWED_PRECISION.tp) {
+    drifts.push("tp " + totals.tp + " != reviewed tp " + REVIEWED_PRECISION.tp);
+  }
+  if (totals.cleanFixtures !== REVIEWED_PRECISION.cleanFixtures) {
+    drifts.push(
+      "clean fixtures " +
+        totals.cleanFixtures +
+        " != reviewed clean fixtures " +
+        REVIEWED_PRECISION.cleanFixtures,
+    );
+  }
+  if (drifts.length === 0) return;
+  console.warn(
+    "Reviewed precision constant is out of date with this run (" +
+      drifts.join("; ") +
+      "). The published F1 still uses the constant. This does not fail CI.",
+  );
+}
+
 function printReport(summary, perFixtureResults) {
   const { totals, rules } = summary;
   console.log("");
   console.log("XploitScan Detection Benchmark — " + perFixtureResults.length + " fixtures");
   console.log("==============================================================================");
-  console.log("TP: " + totals.tp + "   FP: " + totals.fp + "   FN: " + totals.fn);
+  console.log("TP: " + totals.tp + "   FP (forbidden-rule hits): " + totals.fp + "   FN: " + totals.fn);
+  console.log(
+    `cleanExtra: ${totals.cleanExtra}   cleanFixtures: ${totals.cleanFixtures}   cleanFixturesWithExtra: ${totals.cleanFixturesWithExtra}   publishedF1: ${formatPct(totals.publishedF1)}`,
+  );
   console.log(
     "Micro P: " + formatPct(totals.microPrecision) +
     "   Micro R: " + formatPct(totals.microRecall) +
@@ -293,7 +368,263 @@ function printReport(summary, perFixtureResults) {
   }
 }
 
+const BASELINE_PATH = path.join(ROOT, "benchmark-baseline.strict.json");
+const CAPS_PATH = path.join(ROOT, "benchmark-clean-caps.json");
+const CAPS_FILE = "benchmark-clean-caps.json";
+const CAP_RULE_KEY = /^VC\d{3}$/;
+
+function mixedBody(length, salt) {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+  let out = "";
+  for (let i = 0; out.length < length; i++) out += alphabet[(i * 7 + salt) % alphabet.length];
+  return out;
+}
+
+function strictTotals(perFixtureResults) {
+  const perRule = new Map();
+  const ensure = (id) => {
+    if (!perRule.has(id)) perRule.set(id, { tp: 0, fp: 0, fn: 0 });
+    return perRule.get(id);
+  };
+  for (const row of perFixtureResults) {
+    for (const t of row.tp) ensure(t.rule).tp++;
+    for (const f of row.fp) ensure(f.rule).fp++;
+    for (const f of row.cleanExtra || []) ensure(f.rule).fp++;
+    for (const f of row.fn) {
+      if (f.knownGap) continue;
+      ensure(f.rule).fn++;
+    }
+  }
+  let tp = 0;
+  let fp = 0;
+  let fn = 0;
+  const rules = {};
+  for (const [id, c] of [...perRule.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+    rules[id] = c;
+    tp += c.tp;
+    fp += c.fp;
+    fn += c.fn;
+  }
+  const precision = tp + fp === 0 ? null : tp / (tp + fp);
+  const recall = tp + fn === 0 ? null : tp / (tp + fn);
+  const f1 =
+    precision !== null && recall !== null && precision + recall > 0
+      ? (2 * precision * recall) / (precision + recall)
+      : null;
+  return { rules, tp, fp, fn, f1 };
+}
+
+function noiseProbe(extraRules) {
+  const files = [
+    ["src/contest.ts", "export function add(a, b) { return a + b }\n"],
+    ["src/latest/config.ts", "export const port = 1\n"],
+    ["src/attestation.ts", "export const label = 'ok'\n"],
+    ["app/testimonials.tsx", "export function T() { return null }\n"],
+    ["src/protest/x.py", "def add(a, b):\n    return a + b\n"],
+    ["lib/fastest.go", "package lib\nfunc Add(a, b int) int { return a + b }\n"],
+  ];
+  const counts = {};
+  for (const [file, content] of files) {
+    const found = runCustomRules(content, file, [], "pro", extraRules);
+    counts[file] = found.filter((f) => f.severity === "critical" || f.severity === "high" || f.severity === "medium").length;
+  }
+  return counts;
+}
+
+function severityProbe() {
+  const { isUngradedFinding } = require("xploitscan-shared-rules");
+  const live = ["sk", "live"].join("_") + "_" + mixedBody(24, 3);
+  const soft = "password: " + JSON.stringify(["acct", mixedBody(16, 23)].join("-"));
+  const liveText = "const api_key = " + JSON.stringify(live);
+  const liveHit = runCustomRules(liveText, "__tests__/live.ts", [], "free", []).find((f) => f.rule === "VC001");
+  const softHit = runCustomRules(soft, "__tests__/soft.ts", [], "free", []).find((f) => f.rule === "VC001");
+  const problems = [];
+  if (!liveHit || liveHit.severity !== "critical" || liveHit.testFile || isUngradedFinding(liveHit)) {
+    problems.push("live-in-test");
+  }
+  if (!softHit || softHit.severity !== "low" || softHit.testFile !== true || !isUngradedFinding(softHit)) {
+    problems.push("non-live-in-test");
+  }
+  return problems;
+}
+
+function writeSummary(lines) {
+  if (!process.env.GITHUB_STEP_SUMMARY) return;
+  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+}
+
+function compareStrict(baseline, totals, noise, severity, uncovered) {
+  const lines = [
+    "### Strict baseline diff",
+    "",
+    "| rule | case | severity | baseline fp | head fp | baseline tp | head tp |",
+    "|---|---|---|---|---|---|---|",
+  ];
+  const failures = [];
+  const ids = new Set([...Object.keys(baseline.rules || {}), ...Object.keys(totals.rules || {})]);
+  for (const id of [...ids].sort()) {
+    const oldR = baseline.rules?.[id] || { tp: 0, fp: 0, fn: 0 };
+    const newR = totals.rules[id] || { tp: 0, fp: 0, fn: 0 };
+    if (newR.tp < oldR.tp || newR.fp > oldR.fp) {
+      failures.push(id + " tp " + oldR.tp + "->" + newR.tp + " fp " + oldR.fp + "->" + newR.fp);
+    }
+    if (newR.tp !== oldR.tp || newR.fp !== oldR.fp || newR.fn !== oldR.fn) {
+      lines.push("| " + id + " | fixture | counts-only | " + oldR.fp + " | " + newR.fp + " | " + oldR.tp + " | " + newR.tp + " |");
+    }
+  }
+  for (const [file, count] of Object.entries(noise || {})) {
+    const before = baseline.noise?.[file] ?? 0;
+    if (count > before) {
+      failures.push("noise " + file + " " + before + "->" + count);
+      lines.push("| noise | " + file + " | counts-only | " + before + " | " + count + " |  |  |");
+    }
+  }
+  if (severity.length) failures.push("severity " + severity.join(","));
+  if (typeof baseline.f1 === "number" && typeof totals.f1 === "number" && baseline.f1 - totals.f1 > 0.02) {
+    failures.push("f1 " + baseline.f1 + "->" + totals.f1);
+  }
+  lines.push("", "Uncovered rules (warn only): " + uncovered + " (lock cited 52).");
+  lines.push("Severity assertions: " + (severity.length ? "failed" : "enabled, passed") + ".");
+  return { failures, lines };
+}
+
+function loadCleanCaps(filePath = CAPS_PATH) {
+  let raw;
+  try {
+    raw = fs.readFileSync(filePath, "utf8");
+  } catch (err) {
+    const code = err && err.code;
+    if (code === "ENOENT") {
+      throw new Error('Missing benchmark-clean-caps.json: a missing cap file is not "no caps".');
+    }
+    throw new Error("benchmark-clean-caps.json could not be read (" + (code || err.message) + ")");
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error(CAPS_FILE + " is not valid JSON");
+  }
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error(CAPS_FILE + " must be a JSON object");
+  }
+  const caps = {};
+  for (const [key, value] of Object.entries(parsed)) {
+    if (key === "_comment") {
+      if (typeof value !== "string") throw new Error(CAPS_FILE + " _comment must be a string");
+      continue;
+    }
+    if (!CAP_RULE_KEY.test(key)) {
+      throw new Error(CAPS_FILE + " key " + JSON.stringify(key) + " does not match ^VC\\d{3}$");
+    }
+    if (typeof value !== "number" || !Number.isInteger(value) || value < 0) {
+      throw new Error(CAPS_FILE + " cap for " + key + " must be a non-negative integer");
+    }
+    caps[key] = value;
+  }
+  return caps;
+}
+
+function countCleanHits(perFixtureResults) {
+  const counts = {};
+  for (const row of perFixtureResults) {
+    for (const hit of row.cleanExtra || []) {
+      counts[hit.rule] = (counts[hit.rule] || 0) + 1;
+    }
+  }
+  return counts;
+}
+
+function cleanCapFailures(counts, caps) {
+  const failures = [];
+  const ids = new Set([...Object.keys(counts), ...Object.keys(caps)]);
+  for (const id of [...ids].sort()) {
+    const hits = counts[id] || 0;
+    if (!Object.hasOwn(caps, id)) {
+      if (hits > 0) {
+        const noun = hits === 1 ? "hit" : "hits";
+        failures.push(id + ": " + hits + " " + noun + " in clean fixtures, rule not in " + CAPS_FILE + ", cap 0");
+      }
+      continue;
+    }
+    if (hits > caps[id]) {
+      const noun = hits === 1 ? "hit" : "hits";
+      failures.push(
+        "Clean-hit cap exceeded for " + id + ": " + hits + " " + noun + " in clean fixtures, cap " + caps[id] +
+        " (" + CAPS_FILE + "). To raise a cap on purpose, edit that file in the same PR and say why.",
+      );
+    }
+  }
+  return failures;
+}
+
+function enforceCleanCaps(perFixtureResults, filePath = CAPS_PATH) {
+  return cleanCapFailures(countCleanHits(perFixtureResults), loadCleanCaps(filePath));
+}
+
+function exitOnCleanCapFailure(perFixtureResults, filePath = CAPS_PATH) {
+  let failures;
+  try {
+    failures = enforceCleanCaps(perFixtureResults, filePath);
+  } catch (err) {
+    console.error(err.message || String(err));
+    process.exit(1);
+  }
+  if (failures.length) {
+    console.error("Clean-hit caps failed:\n" + failures.join("\n"));
+    process.exit(1);
+  }
+}
+
+function wantsStrict(argv = process.argv) {
+  return argv.includes("--strict") || argv.includes("--update-baseline");
+}
+
+function runStrict(perFixtureResults, extraRules, updateBaseline) {
+  exitOnCleanCapFailure(perFixtureResults);
+  const totals = strictTotals(perFixtureResults);
+  const noise = noiseProbe(extraRules);
+  const severity = severityProbe();
+  const paidIds = new Set(extraRules.map((rule) => rule.id));
+  const seen = new Set(Object.keys(totals.rules));
+  let uncovered = 0;
+  for (const id of paidIds) if (!seen.has(id)) uncovered++;
+  const snapshot = {
+    f1: totals.f1,
+    tp: totals.tp,
+    fp: totals.fp,
+    fn: totals.fn,
+    rules: totals.rules,
+    noise,
+    uncoveredWarn: uncovered,
+  };
+  let compared = null;
+  if (fs.existsSync(BASELINE_PATH)) {
+    const baseline = JSON.parse(fs.readFileSync(BASELINE_PATH, "utf8"));
+    compared = compareStrict(baseline, totals, noise, severity, uncovered);
+  }
+  if (updateBaseline) {
+    if (compared) writeSummary(compared.lines);
+    fs.writeFileSync(BASELINE_PATH, JSON.stringify(snapshot, null, 2) + "\n");
+    console.log("Wrote " + path.relative(ROOT, BASELINE_PATH));
+    return;
+  }
+  if (!compared) {
+    console.error("Missing " + path.relative(ROOT, BASELINE_PATH));
+    process.exit(1);
+  }
+  writeSummary(compared.lines);
+  console.log(compared.lines.join("\n"));
+  if (compared.failures.length) {
+    console.error("Strict gate failed: " + compared.failures.join("; "));
+    process.exit(1);
+  }
+  console.log("Strict gate passed. F1 " + (totals.f1 == null ? "n/a" : (totals.f1 * 100).toFixed(2) + "%"));
+}
+
 async function main() {
+  const updateBaseline = process.argv.includes("--update-baseline");
+  const strict = wantsStrict();
   const fixtures = loadFixtures();
   if (fixtures.length === 0) {
     console.error("No fixtures found under " + FIXTURES_DIR);
@@ -331,6 +662,8 @@ async function main() {
     console.log("Paid rules not available (set XPLOITSCAN_API_KEY to a paid plan's key to score all 223). Scored the 30 free rules.");
   }
   printReport(summary, perFixtureResults);
+  warnReviewedPrecisionDrift(summary.totals);
+  if (strict) runStrict(perFixtureResults, paid ? paid.rules : [], updateBaseline);
   const f = summaryFree.totals;
   const pct = (x) => (x == null ? "n/a" : (x * 100).toFixed(1) + "%");
   console.log(`\nFree plan (${FREE_RULE_IDS.size} rules): TP ${f.tp}  FP ${f.fp}  FN ${f.fn}  precision ${pct(f.microPrecision)}  recall ${pct(f.microRecall)}`);
@@ -379,7 +712,24 @@ function updateHistory(output) {
   );
 }
 
-main().catch((err) => {
-  console.error(err.message || err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err.message || err);
+    process.exit(1);
+  });
+}
+
+module.exports = {
+  compareStrict,
+  writeSummary,
+  severityProbe,
+  aggregate,
+  REVIEWED_PRECISION,
+  warnReviewedPrecisionDrift,
+  loadCleanCaps,
+  countCleanHits,
+  cleanCapFailures,
+  enforceCleanCaps,
+  exitOnCleanCapFailure,
+  wantsStrict,
+};

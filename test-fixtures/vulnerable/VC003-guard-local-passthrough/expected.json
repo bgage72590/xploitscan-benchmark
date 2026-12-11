@@ -1,0 +1,15 @@
+{
+  "description": "A local requireAdmin with an empty body does not authenticate the route.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        3,
+        6
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

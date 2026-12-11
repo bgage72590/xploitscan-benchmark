@@ -1,0 +1,15 @@
+{
+  "description": "A deliberately invalid short sk_live_ value in a test remains visible as a generic VC001 finding, but it is below Stripe's 20-character body floor and must be held out of the grade.",
+  "expectedFindings": [
+    {
+      "rule": "VC001",
+      "file": "paid-rules.test.ts",
+      "lineRange": [1, 3],
+      "severityAtLeast": "low"
+    }
+  ],
+  "mustNotFire": [],
+  "mustNotAffectGrade": ["VC001"],
+  "expectedGrade": "A+",
+  "expectedScore": 100
+}

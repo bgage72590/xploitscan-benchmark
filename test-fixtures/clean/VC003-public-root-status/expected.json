@@ -1,0 +1,5 @@
+{
+  "description": "An application's public root landing/status endpoint does not require authentication",
+  "expectedFindings": [],
+  "mustNotFire": ["VC003"]
+}

@@ -1,5 +1,5 @@
 {
-  "description": "Non-secret high-entropy strings: runtime template-literal IDs (${...}), a Sentry DSN, an HSTS header value, and a custom ID alphabet. ENTROPY must NOT fire.",
+  "description": "Non-secret high-entropy strings: a runtime team id (${...} plus Math.random), an invite token built with crypto.randomBytes, a Sentry DSN, an HSTS header value, and a custom ID alphabet. ENTROPY must NOT fire.",
   "expectedFindings": [],
   "mustNotFire": ["ENTROPY"]
 }

@@ -1,0 +1,5 @@
+{
+  "description": "A freshly signed JWT cookie is not a reusable server-side session ID and cannot suffer session fixation",
+  "expectedFindings": [],
+  "mustNotFire": ["VC046"]
+}

@@ -1,0 +1,7 @@
+{
+  "description": "constructEvent reads the raw body and the signature header, uses a non-empty secret, and throws before the write.",
+  "expectedFindings": [],
+  "mustNotFire": [
+    "VC003"
+  ]
+}

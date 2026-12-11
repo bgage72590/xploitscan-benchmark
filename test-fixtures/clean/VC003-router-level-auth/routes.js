@@ -10,8 +10,8 @@ router.get("/notes", async (req, res) => {
   res.json(await db.note.findMany());
 });
 
-router.delete("/notes/:id", async (req, res) => {
-  await db.note.delete({ where: { id: req.params.id } });
+router.delete("/notes/:id", requireAuth, async (req, res) => {
+  await db.note.delete({ where: { id: req.params.id, userId: req.user.id } });
   res.json({ ok: true });
 });
 

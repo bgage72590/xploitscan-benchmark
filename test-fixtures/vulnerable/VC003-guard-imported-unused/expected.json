@@ -1,0 +1,15 @@
+{
+  "description": "requireAdmin is imported and never called. An unused import is not an auth check.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        3,
+        6
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

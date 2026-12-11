@@ -8,7 +8,7 @@ const client = twilio(accountSid, authToken);
 const router = express.Router();
 
 // POST /api/notify/order-shipped
-router.post("/order-shipped", async (req, res) => {
+router.post("/order-shipped", requireAuth, async (req, res) => {
   const { phone, orderId } = req.body;
   await client.messages.create({
     from: process.env.TWILIO_FROM_NUMBER,

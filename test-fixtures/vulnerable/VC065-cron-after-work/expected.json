@@ -1,0 +1,15 @@
+{
+  "description": "A CRON_SECRET comparison after the work does not gate the handler.",
+  "expectedFindings": [
+    {
+      "rule": "VC065",
+      "file": "app/api/cron/sweep/route.ts",
+      "lineRange": [
+        1,
+        7
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

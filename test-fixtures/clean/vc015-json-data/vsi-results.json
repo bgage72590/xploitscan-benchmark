@@ -1,0 +1,10 @@
+{
+  "topRules": [
+    {
+      "rule": "VC015",
+      "title": "Use of eval() or Function Constructor",
+      "repos": 2,
+      "occurrences": 16
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "description": "SHA-256 of userPassword is a password hash when the value is on the line after createHash.",
+  "expectedFindings": [
+    {
+      "rule": "VC060",
+      "file": "auth.js",
+      "lineRange": [4, 5],
+      "severityAtLeast": "critical"
+    }
+  ],
+  "mustNotFire": []
+}

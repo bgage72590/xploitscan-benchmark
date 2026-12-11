@@ -1,0 +1,7 @@
+{
+  "description": "Placeholder, template, and localhost connection strings are not hardcoded credentials. Covers a repo-root test/ Python file, a C# *Test.cs under tests/, and a non-test localhost fallback. Expected grade A+ (score 100). VC001 must not fire.",
+  "expectedFindings": [],
+  "mustNotFire": ["VC001"],
+  "expectedGrade": "A+",
+  "expectedScore": 100
+}

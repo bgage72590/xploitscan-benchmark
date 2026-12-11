@@ -1,0 +1,12 @@
+{
+  "description": "An App Router file is its own path. api.post('/login') inside app/api/admin/x/route.ts is not a public login route.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "app/api/admin/x/route.ts",
+      "lineRange": [1, 5],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

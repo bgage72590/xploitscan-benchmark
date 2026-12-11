@@ -17,8 +17,8 @@ and scripts here are the same files the published scores are generated from.
 
 | Path | What it is |
 |---|---|
-| `test-fixtures/vulnerable/` | 326 labeled vulnerable fixtures, each with an `expected.json` declaring which rules must fire, where |
-| `test-fixtures/clean/` | 272 labeled clean fixtures with `mustNotFire` labels — the false-positive gate |
+| `test-fixtures/vulnerable/` | 357 labeled vulnerable fixtures, each with an `expected.json` declaring which rules must fire, where |
+| `test-fixtures/clean/` | 292 labeled clean fixtures with `mustNotFire` labels — the false-positive gate |
 | `test-fixtures/held-out/` | The honest set: real vulnerabilities excerpted from third-party projects (OWASP NodeGoat, Juice Shop, DVNA, …) that no XploitScan rule author wrote, with hint comments stripped. See [`NOTICE.md`](test-fixtures/held-out/NOTICE.md) for per-fixture attribution |
 | `scripts/benchmark.js` | Scores XploitScan on the main corpus → precision / recall / F1, overall and per rule |
 | `scripts/semgrep-benchmark.js` | Scores Semgrep on the main corpus (pinned community rulesets, listed in the script) |
@@ -63,7 +63,7 @@ The XploitScan rules come from the published
 [`xploitscan-shared-rules`](https://www.npmjs.com/package/xploitscan-shared-rules)
 npm package — the same rule set the CLI, web scanner, and API run. This repo
 pins the **exact** version the published scores were generated with
-(currently `2.2.0`), so a fresh clone reproduces those
+(currently `2.4.24`), so a fresh clone reproduces those
 numbers rather than whatever happens to be latest that day. The pin is
 refreshed automatically whenever a new rule version ships, and the live page
 at [xploitscan.com/benchmark](https://xploitscan.com/benchmark) shows the
@@ -76,6 +76,12 @@ npm install xploitscan-shared-rules@latest
 ```
 
 ## Methodology (short version)
+
+Precision, recall, and F1 use one definition and no typed score in this file:
+
+- **Precision** is a dated hand review of findings on clean fixtures. It is not the ratio of forbidden-rule hits.
+- **Recall** is true positives divided by true positives plus false negatives, computed on every benchmark run.
+- **F1** is the harmonic mean of that reviewed precision and that recall, 2PR/(P+R).
 
 - **Main corpus** — self-authored, labeled fixtures. XploitScan's rules were
   developed against this corpus, so its scores here measure regression, not

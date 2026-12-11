@@ -1,0 +1,18 @@
+{
+  "description": "A guard inside an if, and a guard whose result is stored and never checked, do not authenticate the write.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [3, 9],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [11, 15],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

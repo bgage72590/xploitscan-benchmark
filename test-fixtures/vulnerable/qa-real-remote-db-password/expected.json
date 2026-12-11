@@ -1,0 +1,11 @@
+{
+  "description": "A literal password on a non-local host is graded. VC001 catches the URL; Pro VC049 also fires on .py now that connection-string paths include Python settings/apps. Expected grade D, score 70 (two criticals).",
+  "expectedFindings": [
+    { "rule": "VC001", "file": "src/store.py", "lineRange": [1, 1], "severityAtLeast": "critical" },
+    { "rule": "VC049", "file": "src/store.py", "lineRange": [1, 1], "severityAtLeast": "critical" }
+  ],
+  "mustNotFire": [],
+  "mustBeGraded": ["VC001", "VC049"],
+  "expectedGrade": "D",
+  "expectedScore": 70
+}

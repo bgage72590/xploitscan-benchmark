@@ -1,0 +1,5 @@
+{
+  "description": "Synthetic SPDX 2.3 SBOM under third-party/licenses plus high-entropy strings in Python tests. ENTROPY must not flag either, and the grade stays A or better.",
+  "expectedFindings": [],
+  "mustNotFire": ["ENTROPY"]
+}

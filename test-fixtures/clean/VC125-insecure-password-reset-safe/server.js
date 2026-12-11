@@ -11,11 +11,11 @@ const GENERIC = {
   message: "Check your inbox. If no account exists for that address, nothing will be sent.",
 };
 
-// POST /api/auth/forgot-password
+// POST /api/auth/forgot-password. The password: token is stored only as a hash.
 app.post("/api/auth/forgot-password", async (req, res) => {
-  const user = await User.findOne({ email: req.body.email });
+  const user = await User.findOne({ email: String(req.body.email) });
   if (!user) {
-    console.log("Forgot password: no user found for", req.body.email);
+    console.log("Forgot password, no user found for", req.body.lookup);
     return res.json(GENERIC); // no user found: same response, so emails can't be enumerated
   }
 

@@ -1,0 +1,7 @@
+{
+  "description": "The handler returns 401 when the bearer token is not CRON_SECRET, before any work.",
+  "expectedFindings": [],
+  "mustNotFire": [
+    "VC065"
+  ]
+}

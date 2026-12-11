@@ -17,7 +17,7 @@ const hashToken = (token) => crypto.createHash("sha256").update(token).digest("h
 
 // POST /api/auth/forgot-password
 router.post("/forgot-password", async (req, res) => {
-  const user = await User.findOne({ email: req.body.email });
+  const user = await User.findOne({ email: String(req.body.email) });
   if (user) {
     const token = crypto.randomBytes(32).toString("hex");
     user.resetPasswordToken = hashToken(token);

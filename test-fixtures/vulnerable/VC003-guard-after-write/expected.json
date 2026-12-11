@@ -1,0 +1,15 @@
+{
+  "description": "requireAdmin runs after db.user.delete, so the write is already unprotected.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        3,
+        7
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

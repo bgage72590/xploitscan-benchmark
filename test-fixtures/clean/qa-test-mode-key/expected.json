@@ -1,0 +1,10 @@
+{
+  "description": "A Stripe test-mode key in a test file is reported and not graded. Expected grade A+ (score 100).",
+  "expectedFindings": [
+    { "rule": "VC001", "file": "test/test_keys.py", "lineRange": [1, 1], "severityAtLeast": "low" }
+  ],
+  "mustNotFire": [],
+  "mustNotAffectGrade": ["VC001"],
+  "expectedGrade": "A+",
+  "expectedScore": 100
+}

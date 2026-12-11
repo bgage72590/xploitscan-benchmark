@@ -1,0 +1,12 @@
+{
+  "description": "A client-side session token cookie remains readable to injected JavaScript because document.cookie cannot set HttpOnly. Preference-cookie suppression must not hide auth/session data.",
+  "expectedFindings": [
+    {
+      "rule": "VC017",
+      "file": "session.ts",
+      "lineRange": [7, 10],
+      "severityAtLeast": "medium"
+    }
+  ],
+  "mustNotFire": []
+}

@@ -1,0 +1,42 @@
+{
+  "description": "constructEvent does not count when it is unused, runs after a write, a catch swallows it, or the secret is an empty string.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "app/api/payments/route.ts",
+      "lineRange": [
+        3,
+        6
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC003",
+      "file": "app/api/payments/route.ts",
+      "lineRange": [
+        8,
+        14
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC003",
+      "file": "app/api/payments/route.ts",
+      "lineRange": [
+        16,
+        26
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC003",
+      "file": "app/api/payments/route.ts",
+      "lineRange": [
+        28,
+        34
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

@@ -13,7 +13,7 @@ app.use(express.json());
 
 const API_KEY = process.env.REACT_APP_OPENAI_API_KEY;
 
-app.post("/completions", async (req, res) => {
+app.post("/completions", requireAuth, async (req, res) => {
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: `Bearer ${API_KEY}`, "Content-Type": "application/json" },

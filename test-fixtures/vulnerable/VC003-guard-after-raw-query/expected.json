@@ -1,0 +1,12 @@
+{
+  "description": "requireAdmin runs after db.query, so the query is already unprotected.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [3, 7],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

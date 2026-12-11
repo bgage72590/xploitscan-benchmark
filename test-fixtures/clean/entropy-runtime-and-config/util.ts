@@ -11,7 +11,7 @@ export function newTeamId() {
 }
 
 export function newInviteToken(teamId: string) {
-  return `invite_${teamId}_${Math.random().toString(36).slice(2, 10)}`;
+  return `invite_${teamId}_${crypto.randomBytes(9).toString("hex").slice(0, 10)}`;
 }
 
 export const SENTRY_DSN =

@@ -1,0 +1,7 @@
+{
+  "description": "password: password is a placeholder, not a credential.",
+  "expectedFindings": [],
+  "mustNotFire": [
+    "VC001"
+  ]
+}

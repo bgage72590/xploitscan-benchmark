@@ -1,0 +1,15 @@
+{
+  "description": "Comparing CRON_SECRET with == does not gate the handler. An unset secret would match.",
+  "expectedFindings": [
+    {
+      "rule": "VC065",
+      "file": "app/api/cron/rebuild/route.ts",
+      "lineRange": [
+        1,
+        7
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

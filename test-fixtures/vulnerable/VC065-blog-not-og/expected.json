@@ -1,0 +1,15 @@
+{
+  "description": "/api/blog is not the og segment, so a write with no caller check stays flagged.",
+  "expectedFindings": [
+    {
+      "rule": "VC065",
+      "file": "app/api/blog/route.ts",
+      "lineRange": [
+        1,
+        5
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

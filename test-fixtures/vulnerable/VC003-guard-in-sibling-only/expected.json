@@ -1,0 +1,24 @@
+{
+  "description": "A guard used by one handler does not cover its sibling. Express and a server action.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "routes/users.js",
+      "lineRange": [
+        8,
+        11
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC003",
+      "file": "app/actions.ts",
+      "lineRange": [
+        10,
+        12
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

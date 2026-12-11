@@ -1,0 +1,351 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "example-widget-sbom",
+  "documentNamespace": "urn:example:invalid:AbCdEf1234567890GhIjKlMnOpQrStUvWxYz",
+  "creationInfo": {
+    "created": "2026-01-01T00:00:00Z",
+    "creators": [
+      "Tool: example-sbom-fixture"
+    ]
+  },
+  "packages": [
+    {
+      "name": "example-widget-01",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz01",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz01@v0.0.1"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-02",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz02",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz02@v0.0.2"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-03",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz03",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz03@v0.0.3"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-04",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz04",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz04@v0.0.4"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-05",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz05",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz05@v0.0.5"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-06",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz06",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz06@v0.0.6"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-07",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz07",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz07@v0.0.7"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-08",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz08",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz08@v0.0.8"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-09",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz09",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz09@v0.0.9"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-10",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz10",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz10@v0.0.10"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-11",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz11",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz11@v0.0.11"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-12",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz12",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz12@v0.0.12"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-13",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz13",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz13@v0.0.13"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-14",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz14",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz14@v0.0.14"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-15",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz15",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz15@v0.0.15"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-16",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz16",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz16@v0.0.16"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-17",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz17",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz17@v0.0.17"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-18",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz18",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz18@v0.0.18"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-19",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz19",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz19@v0.0.19"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-20",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz20",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz20@v0.0.20"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-21",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz21",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz21@v0.0.21"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-22",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz22",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz22@v0.0.22"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-23",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz23",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz23@v0.0.23"
+        }
+      ]
+    },
+    {
+      "name": "example-widget-24",
+      "SPDXID": "SPDXRef-Package-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz24",
+      "downloadLocation": "https://example.invalid/widget",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/example.invalid/widget-AbCdEf1234567890GhIjKlMnOpQrStUvWxYz24@v0.0.24"
+        }
+      ]
+    }
+  ]
+}

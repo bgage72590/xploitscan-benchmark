@@ -1,0 +1,12 @@
+{
+  "description": "MD5 inside encryptPassword is a password hash even when the update is on the next line and a nested function is declared first.",
+  "expectedFindings": [
+    {
+      "rule": "VC060",
+      "file": "auth.js",
+      "lineRange": [8, 9],
+      "severityAtLeast": "critical"
+    }
+  ],
+  "mustNotFire": []
+}

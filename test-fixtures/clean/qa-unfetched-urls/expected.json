@@ -1,0 +1,7 @@
+{
+  "description": "URLs that are never fetched are not missing-HTTPS findings: an SBOM $schema, a JSON $schema/$id, a Sphinx conf.py, a docs rst page, and an RFC 3161 timestamp server. Expected grade A+ (score 100). VC032 must not fire.",
+  "expectedFindings": [],
+  "mustNotFire": ["VC032"],
+  "expectedGrade": "A+",
+  "expectedScore": 100
+}

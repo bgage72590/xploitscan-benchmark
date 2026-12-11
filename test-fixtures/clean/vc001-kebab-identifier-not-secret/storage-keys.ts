@@ -11,6 +11,9 @@ export const CACHE_KEY = "user-preferences-v2";
 export const SESSION_KEY = "claim-token-redirect";
 export const FEATURE_KEY = "experimental-trust-page-layout";
 
+// A lowercase prefix in front of the screaming segment is still a slot name.
+export const myTHEME_STORAGE_KEY = "theme-preference";
+
 // snake_case identifiers (the mc_saves_index case from a real scan)
 export const INDEX_KEY = "mc_saves_index";
 export const DISMISS_KEY = "consent_banner_dismissed";

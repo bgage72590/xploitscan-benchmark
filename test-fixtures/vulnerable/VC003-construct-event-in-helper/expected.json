@@ -1,0 +1,24 @@
+{
+  "description": "constructEvent in a different function, or called with undefined, is not the handler's check.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "app/api/billing/route.ts",
+      "lineRange": [
+        5,
+        11
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC003",
+      "file": "app/api/billing/route.ts",
+      "lineRange": [
+        13,
+        19
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

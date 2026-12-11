@@ -1,0 +1,10 @@
+{
+  "description": "A live sk_live_ key in a repo-root test file is reported and graded. A test path does not hold a live provider key out. Expected grade D, score 85 (one critical).",
+  "expectedFindings": [
+    { "rule": "VC001", "file": "test/test_keys.py", "lineRange": [1, 1], "severityAtLeast": "critical" }
+  ],
+  "mustNotFire": [],
+  "mustBeGraded": ["VC001"],
+  "expectedGrade": "D",
+  "expectedScore": 85
+}

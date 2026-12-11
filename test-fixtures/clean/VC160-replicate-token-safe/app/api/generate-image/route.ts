@@ -17,6 +17,8 @@ const SDXL_VERSION =
   "stability-ai/sdxl:39ed52f2a78e934b3ba6e2a89f5b1c712de7dfea535525255b1aa35c5565e08b";
 
 export async function POST(req: Request) {
+  const session = await getServerSession();
+  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const { prompt } = await req.json();
 
   if (typeof prompt !== "string" || prompt.trim().length === 0) {

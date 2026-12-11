@@ -1,0 +1,10 @@
+{
+  "description": "InsecureSkipVerify in a Go _test.go file is reported at low severity and is not graded. Expected grade A+ (score 100).",
+  "expectedFindings": [
+    { "rule": "VC061", "file": "middleware/middleware_test.go", "lineRange": [5, 7], "severityAtLeast": "low" }
+  ],
+  "mustNotFire": [],
+  "mustNotAffectGrade": ["VC061"],
+  "expectedGrade": "A+",
+  "expectedScore": 100
+}

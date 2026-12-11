@@ -1,0 +1,7 @@
+{
+  "description": "A path built only from req.user.id or the multer temp path req.file.path is not caller-controlled traversal.",
+  "expectedFindings": [],
+  "mustNotFire": [
+    "VC117"
+  ]
+}

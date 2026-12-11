@@ -1,0 +1,15 @@
+{
+  "description": "verifyQstashSignature in a helper is not a check of this handler.",
+  "expectedFindings": [
+    {
+      "rule": "VC065",
+      "file": "app/api/queue/route.ts",
+      "lineRange": [
+        5,
+        11
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

@@ -1,0 +1,51 @@
+{
+  "description": "SHA-256 of newPassword, passphrase, currentPassword, user.password, and NEWPASSWORD is still a password hash.",
+  "expectedFindings": [
+    {
+      "rule": "VC060",
+      "file": "auth.js",
+      "lineRange": [
+        4,
+        4
+      ],
+      "severityAtLeast": "critical"
+    },
+    {
+      "rule": "VC060",
+      "file": "auth.js",
+      "lineRange": [
+        8,
+        8
+      ],
+      "severityAtLeast": "critical"
+    },
+    {
+      "rule": "VC060",
+      "file": "auth.js",
+      "lineRange": [
+        12,
+        12
+      ],
+      "severityAtLeast": "critical"
+    },
+    {
+      "rule": "VC060",
+      "file": "auth.js",
+      "lineRange": [
+        16,
+        16
+      ],
+      "severityAtLeast": "critical"
+    },
+    {
+      "rule": "VC060",
+      "file": "auth.js",
+      "lineRange": [
+        20,
+        20
+      ],
+      "severityAtLeast": "critical"
+    }
+  ],
+  "mustNotFire": []
+}

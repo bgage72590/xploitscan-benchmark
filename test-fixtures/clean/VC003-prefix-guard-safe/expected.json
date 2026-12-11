@@ -1,0 +1,7 @@
+{
+  "description": "Routes registered after app.use(/api/admin, verifyToken) on the same app are covered, including nested paths.",
+  "expectedFindings": [],
+  "mustNotFire": [
+    "VC003"
+  ]
+}

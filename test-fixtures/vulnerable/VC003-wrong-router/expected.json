@@ -1,0 +1,15 @@
+{
+  "description": "A guard on router admin does not cover routes on router pub.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        8,
+        10
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

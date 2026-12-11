@@ -31,7 +31,9 @@ Each fixture is a directory containing:
   ],
   "mustNotFire": ["VC003", "VC088"],
   "mustNotAffectGrade": [],
-  "mustBeGraded": []
+  "mustBeGraded": [],
+  "expectedGrade": "A+",
+  "expectedScore": 100
 }
 ```
 
@@ -43,8 +45,9 @@ Fields:
   - `lineRange` (required) — `[minLine, maxLine]` inclusive, generous to tolerate small regex changes
   - `severityAtLeast` (optional) — `"critical" | "high" | "medium" | "low"` — fails if severity is lower
 - **`mustNotFire`** — array of rule IDs that must NOT produce any findings on any file in the fixture
-- **`mustNotAffectGrade`** — rule IDs that MAY fire but must never move the grade, because the fixture's files live in vendored / generated / documentation paths
+- **`mustNotAffectGrade`** — rule IDs that MAY fire but must never move the grade, because the fixture's files live in vendored / generated / documentation paths, or in a test or fixture file
 - **`mustBeGraded`** — rule IDs that MUST fire *and* MUST count toward the grade
+- **`expectedGrade`** / **`expectedScore`** — optional pin on `calculateGrade` for this fixture
 
 Unknown top-level keys fail the suite. A mistyped key would otherwise silently
 drop the assertion it was meant to add.
@@ -61,9 +64,11 @@ benign and the rule should be tightened.
 
 Use `mustNotAffectGrade` when the rule is right to fire but the code isn't the
 author's: shadcn/ui primitives under `components/ui/`, example code in `.md`
-docs, `__generated__/` output, committed agent state. Those findings stay
-visible in every report; they're only held out of `calculateGrade`. The
-classification lives in `packages/shared-rules/src/vendored.ts`.
+docs, `__generated__/` output, committed agent state, or a test or fixture
+file. Those findings stay visible in every report; they're only held out of
+`calculateGrade`. Vendored paths live in `packages/shared-rules/src/vendored.ts`.
+Test paths live in `packages/shared-rules/src/test-path.ts`. A secret in a
+test file is held out; a secret in a README is not.
 
 This distinction is load-bearing. A per-rule fix for the shadcn `chart.tsx`
 VC063 cluster was written and reverted because genuine shadcn code and a

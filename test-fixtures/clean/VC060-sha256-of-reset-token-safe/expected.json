@@ -1,0 +1,7 @@
+{
+  "description": "SHA-256 of a reset token is not a password hash, even when a comment mentions password.",
+  "expectedFindings": [],
+  "mustNotFire": [
+    "VC060"
+  ]
+}

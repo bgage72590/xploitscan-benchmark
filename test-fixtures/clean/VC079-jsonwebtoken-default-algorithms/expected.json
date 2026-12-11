@@ -1,0 +1,5 @@
+{
+  "description": "jsonwebtoken verification without an explicit algorithms option does not accept alg:none by default",
+  "expectedFindings": [],
+  "mustNotFire": ["VC079"]
+}

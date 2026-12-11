@@ -1,0 +1,5 @@
+{
+  "description": "Human-readable status text that names an environment variable is prose, not an unbroken credential. ENTROPY must not flag it.",
+  "expectedFindings": [],
+  "mustNotFire": ["ENTROPY"]
+}

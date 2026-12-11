@@ -1,0 +1,5 @@
+{
+  "description": "A consent-preference cookie contains no auth or session data, sets SameSite=Lax and adds Secure on HTTPS. Client JavaScript cannot set HttpOnly, so VC017 must not emit an unactionable finding or mistake the cookie-name constant for a write.",
+  "expectedFindings": [],
+  "mustNotFire": ["VC017"]
+}

@@ -1,0 +1,10 @@
+{
+  "description": "InsecureSkipVerify in production Go code is still a graded VC061. Expected grade D, score 85.",
+  "expectedFindings": [
+    { "rule": "VC061", "file": "middleware/middleware.go", "lineRange": [5, 7], "severityAtLeast": "critical" }
+  ],
+  "mustNotFire": [],
+  "mustBeGraded": ["VC061"],
+  "expectedGrade": "D",
+  "expectedScore": 85
+}

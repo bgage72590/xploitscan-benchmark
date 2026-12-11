@@ -1,0 +1,15 @@
+{
+  "description": "app.use(verifyToken) registered after the route does not cover it.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        3,
+        5
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

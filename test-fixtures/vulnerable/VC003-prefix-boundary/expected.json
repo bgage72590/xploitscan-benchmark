@@ -1,0 +1,24 @@
+{
+  "description": "/api/admin does not cover /api/admin-public or /api/administrators.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        5,
+        7
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        9,
+        11
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

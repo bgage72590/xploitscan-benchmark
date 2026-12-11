@@ -6,7 +6,7 @@ import Groq from "groq-sdk";
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
 export const router = express.Router();
 
-router.post("/api/chat", async (req, res) => {
+router.post("/api/chat", requireAuth, async (req, res) => {
   const { prompt } = req.body ?? {};
   if (typeof prompt !== "string" || prompt.length > 4000) {
     return res.status(400).json({ error: "Invalid prompt" });

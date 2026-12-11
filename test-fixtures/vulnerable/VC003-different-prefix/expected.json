@@ -1,0 +1,15 @@
+{
+  "description": "A guard mounted at /api/admin does not cover /api/orders.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        5,
+        7
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

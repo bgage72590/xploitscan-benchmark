@@ -1,0 +1,42 @@
+{
+  "description": "Public-auth path matching is the last segment, not a substring. Account deletion, another user's reset, reset-db, and loginas stay flagged.",
+  "expectedFindings": [
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        1,
+        4
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        6,
+        10
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        12,
+        15
+      ],
+      "severityAtLeast": "high"
+    },
+    {
+      "rule": "VC003",
+      "file": "server.js",
+      "lineRange": [
+        17,
+        20
+      ],
+      "severityAtLeast": "high"
+    }
+  ],
+  "mustNotFire": []
+}

@@ -7,13 +7,17 @@ const intercom = new IntercomClient({
 });
 
 export async function POST(req: Request) {
-  const { userId, message } = await req.json();
-  if (!userId || !message) {
-    return NextResponse.json({ error: "userId and message are required" }, { status: 400 });
+  const session = await getServerSession();
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  const { message } = await req.json();
+  if (!message) {
+    return NextResponse.json({ error: "message is required" }, { status: 400 });
   }
 
   const conversation = await intercom.conversations.create({
-    from: { type: "user", id: userId },
+    from: { type: "user", id: session.user.id },
     body: message,
   });
 

@@ -1,0 +1,5 @@
+{
+  "description": "A JSON results document stores the VC015 title as data. JSON is non-executable, so the eval() text must not be treated as a call.",
+  "expectedFindings": [],
+  "mustNotFire": ["VC015"]
+}

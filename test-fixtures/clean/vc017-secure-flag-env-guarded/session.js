@@ -18,7 +18,9 @@ const router = express.Router();
 const IS_PROD = process.env.NODE_ENV === "production";
 
 router.post("/session", async (req, res) => {
-  const token = await mintSessionToken(req.body.userId);
+  const user = await authenticate(req.body.email, req.body.password);
+  if (!user) return res.status(401).json({ error: "Unauthorized" });
+  const token = await mintSessionToken(user.id);
 
   res.cookie("sid", token, {
     httpOnly: true,
