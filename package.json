@@ -2,7 +2,7 @@
   "name": "xploitscan-benchmark",
   "version": "1.0.0",
   "private": true,
-  "description": "Reproducible detection benchmark for XploitScan vs Semgrep vs Bearer: labeled fixture corpus, held-out third-party corpus, and runner scripts.",
+  "description": "Reproducible detection benchmark for XploitScan: labeled fixture corpus, held-out third-party corpus, and runner scripts, also including scripts to run Semgrep and Bearer on the same fixtures.",
   "repository": {
     "type": "git",
     "url": "https://github.com/bgage72590/xploitscan-benchmark"

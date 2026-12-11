@@ -303,7 +303,7 @@ function formatPct(x) {
 // The reviewed-precision constant is a frozen hand review. Recall stays live,
 // so a later corpus change would publish a mixed-period F1. Warn, and do not
 // fail CI: a failing gate here is the #869 class of bug.
-function warnReviewedPrecisionDrift(totals) {
+function warnReviewedPrecisionDrift(totals, paidRulesLoaded = true) {
   if (!totals) return;
   const drifts = [];
   if (totals.tp !== REVIEWED_PRECISION.tp) {
@@ -318,6 +318,12 @@ function warnReviewedPrecisionDrift(totals) {
     );
   }
   if (drifts.length === 0) return;
+  if (!paidRulesLoaded) {
+    console.warn(
+      "Free-plan run (30 rules): the reviewed precision on xploitscan.com/benchmark is for all 223 rules and is not recomputed here.",
+    );
+    return;
+  }
   console.warn(
     "Reviewed precision constant is out of date with this run (" +
       drifts.join("; ") +
@@ -335,14 +341,14 @@ function printReport(summary, perFixtureResults) {
     `cleanExtra: ${totals.cleanExtra}   cleanFixtures: ${totals.cleanFixtures}   cleanFixturesWithExtra: ${totals.cleanFixturesWithExtra}   publishedF1: ${formatPct(totals.publishedF1)}`,
   );
   console.log(
-    "Micro P: " + formatPct(totals.microPrecision) +
+    "Micro P vs. fixture labels (not the reviewed precision): " + formatPct(totals.microPrecision) +
     "   Micro R: " + formatPct(totals.microRecall) +
     "   Micro F1: " + formatPct(totals.microF1) +
     "   Macro F1: " + formatPct(totals.macroF1),
   );
   console.log("");
   console.log("Per-rule scores (rules with at least one ground-truth entry):");
-  console.log("  Rule     TP  FP  FN   Precision  Recall    F1");
+  console.log("  Rule     TP  FP  FN   Label P.   Recall    F1");
   for (const r of rules) {
     console.log(
       "  " + r.rule.padEnd(7) +
@@ -662,11 +668,11 @@ async function main() {
     console.log("Paid rules not available (set XPLOITSCAN_API_KEY to a paid plan's key to score all 223). Scored the 30 free rules.");
   }
   printReport(summary, perFixtureResults);
-  warnReviewedPrecisionDrift(summary.totals);
+  warnReviewedPrecisionDrift(summary.totals, Boolean(paid));
   if (strict) runStrict(perFixtureResults, paid ? paid.rules : [], updateBaseline);
   const f = summaryFree.totals;
   const pct = (x) => (x == null ? "n/a" : (x * 100).toFixed(1) + "%");
-  console.log(`\nFree plan (${FREE_RULE_IDS.size} rules): TP ${f.tp}  FP ${f.fp}  FN ${f.fn}  precision ${pct(f.microPrecision)}  recall ${pct(f.microRecall)}`);
+  console.log(`\nFree plan (${FREE_RULE_IDS.size} rules): TP ${f.tp}  FP ${f.fp}  FN ${f.fn}  precision vs. fixture labels ${pct(f.microPrecision)} (not the reviewed precision on xploitscan.com/benchmark)  recall ${pct(f.microRecall)}`);
 }
 
 // Append this run's headline numbers to the trend history (one entry per

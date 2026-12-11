@@ -66,9 +66,8 @@ Use `mustNotAffectGrade` when the rule is right to fire but the code isn't the
 author's: shadcn/ui primitives under `components/ui/`, example code in `.md`
 docs, `__generated__/` output, committed agent state, or a test or fixture
 file. Those findings stay visible in every report; they're only held out of
-`calculateGrade`. Vendored paths live in `packages/shared-rules/src/vendored.ts`.
-Test paths live in `packages/shared-rules/src/test-path.ts`. A secret in a
-test file is held out; a secret in a README is not.
+`calculateGrade`. Vendored paths live in `packages/shared-rules/src/vendored.ts` (in the XploitScan monorepo, not in this repository).
+Test paths live in `packages/shared-rules/src/test-path.ts` (in the XploitScan monorepo, not in this repository). Most findings in a test file are held out of the grade, but a live credential in a test file is still graded.
 
 This distinction is load-bearing. A per-rule fix for the shadcn `chart.tsx`
 VC063 cluster was written and reverted because genuine shadcn code and a
