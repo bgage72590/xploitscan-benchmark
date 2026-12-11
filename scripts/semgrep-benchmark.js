@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Runs Semgrep on the same fixtures. Not a like-for-like comparison; see the README caveats.
+ * Runs Semgrep on the same fixtures. Not a like-for-like comparison; see the README.
  *
  * Runs Semgrep community rules against the
  * same labeled fixture corpus at test-fixtures/ that our own
@@ -303,7 +303,7 @@ function printReport(summary, perFixtureResults) {
   console.log("==============================================================================");
   console.log("TP: " + totals.tp + "   FP: " + totals.fp + "   FN: " + totals.fn);
   console.log(
-    "Micro P vs. fixture labels (not the reviewed precision) (strict FP counting, not hand-reviewed): " + fmtPct(totals.microPrecision) +
+    "Micro P (strict: any finding on a clean fixture is an FP; not hand-reviewed): " + fmtPct(totals.microPrecision) +
     "   Micro R: " + fmtPct(totals.microRecall) +
     "   Micro F1: " + fmtPct(totals.microF1),
   );

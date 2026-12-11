@@ -3,7 +3,7 @@
  * Held-out benchmark: scores XploitScan against third-party intentionally-
  * vulnerable code (OWASP NodeGoat, Juice Shop, DVNA, …) that no rule author
  * wrote. Deliberately separate from the main self-authored corpus — this is
- * the honest, harder number (see /blog/why-we-dont-trust-our-benchmark).
+ * the harder generalization number (see /blog/why-we-dont-trust-our-benchmark).
  *
  * A fixture counts as DETECTED if any of its expected.json `expectedRules`
  * fires anywhere in the fixture. We score detection-per-vuln, not exact

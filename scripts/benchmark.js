@@ -172,9 +172,9 @@ function evaluateFixture(fixture, findings) {
     if (hit) {
       result.tp.push({ rule: hit.rule, file: hit.file, line: hit.line });
     } else {
-      // knownGap propagates — the benchmark still counts the miss (for
-      // honest /benchmark numbers) but tags it so the CI regression gate
-      // can ignore documented gaps and only fail on genuine regressions.
+      // knownGap propagates — the benchmark still counts the miss but tags
+      // it so the CI regression gate can ignore documented gaps and only
+      // fail on genuine regressions.
       result.fn.push({
         rule: exp.rule,
         file: exp.file,
@@ -331,14 +331,14 @@ function warnReviewedPrecisionDrift(totals, paidRulesLoaded = true) {
   );
 }
 
-function printReport(summary, perFixtureResults) {
+function printReport(summary, perFixtureResults, paidRulesLoaded = true) {
   const { totals, rules } = summary;
   console.log("");
   console.log("XploitScan Detection Benchmark — " + perFixtureResults.length + " fixtures");
   console.log("==============================================================================");
   console.log("TP: " + totals.tp + "   FP (forbidden-rule hits): " + totals.fp + "   FN: " + totals.fn);
   console.log(
-    `cleanExtra: ${totals.cleanExtra}   cleanFixtures: ${totals.cleanFixtures}   cleanFixturesWithExtra: ${totals.cleanFixturesWithExtra}   publishedF1: ${formatPct(totals.publishedF1)}`,
+    `cleanExtra: ${totals.cleanExtra}   cleanFixtures: ${totals.cleanFixtures}   cleanFixturesWithExtra: ${totals.cleanFixturesWithExtra}   ${paidRulesLoaded ? "publishedF1" : "F1 using the 223-rule reviewed precision (not a published figure)"}: ${formatPct(totals.publishedF1)}`,
   );
   console.log(
     "Micro P vs. fixture labels (not the reviewed precision): " + formatPct(totals.microPrecision) +
@@ -667,7 +667,7 @@ async function main() {
   if (!paid) {
     console.log("Paid rules not available (set XPLOITSCAN_API_KEY to a paid plan's key to score all 223). Scored the 30 free rules.");
   }
-  printReport(summary, perFixtureResults);
+  printReport(summary, perFixtureResults, Boolean(paid));
   warnReviewedPrecisionDrift(summary.totals, Boolean(paid));
   if (strict) runStrict(perFixtureResults, paid ? paid.rules : [], updateBaseline);
   const f = summaryFree.totals;
